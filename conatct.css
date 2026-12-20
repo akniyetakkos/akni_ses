@@ -1,0 +1,187 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+@font-face {
+    font-family: "Musthyka";
+    src: url("fonts/Musthyka Regular.ttf") format("truetype");
+}
+
+body {
+    background-color: #111;
+    color: #eee;
+    font-family: 'Playfair Display', serif;
+    display: flex;
+    height: 100vh;
+    overflow: hidden;
+    opacity: 0;
+    animation: fadeInBody 1.5s ease forwards;
+}
+
+.side-left,
+.content {
+    animation: slideUpContent 1.5s ease forwards;
+}
+
+
+/* Левое вертикальное меню */
+.side-left {
+    width: 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: 40px;
+    position: relative;
+}
+
+.menu-text {
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-bottom: 40px;
+}
+
+.line {
+    width: 1px;
+    height: 100px;
+    background: #aaa;
+}
+
+/* Центральная часть */
+.content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 60px;
+}
+
+.content h1 {
+    font-size: 140px;
+    font-weight: 400;
+    margin-bottom: 30px;
+    font-family: "Musthyka", Arial, sans-serif;
+}
+
+.desc {
+    font-size: 14px;
+    color: #bbb;
+    margin-bottom: 20px;
+    max-width: 600px;
+    font-family: 'Montserrat';
+}
+
+.contact {
+    font-size: 14px;
+    color: #bbb;
+    font-family: 'Montserrat';
+}
+
+.contact a {
+    color: #ccc;
+    text-decoration: none;
+}
+
+.contact a:hover {
+    text-decoration: underline;
+}
+
+/* Левый нижний угол */
+.side-bottom {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+    font-size: 12px;
+    color: #888;
+}
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-top: 60px;
+}
+
+.sidebar a {
+    text-decoration: none;
+    color: #ffffff;
+    font-family: 'Montserrat';
+
+}
+
+@keyframes fadeInBody {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes slideUpContent {
+    from {
+        transform: translateY(40px);
+    }
+
+    to {
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 768px) {
+    body {
+        flex-direction: column;
+        height: auto;
+        overflow: auto;
+        padding: 20px;
+    }
+
+    .side-left {
+        width: 100%;
+        padding: 10px 0;
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .sidebar {
+        flex-direction: row;
+        writing-mode: horizontal-tb;
+        margin: 0;
+        letter-spacing: 2px;
+        font-size: 14px;
+    }
+
+    .line {
+        display: none;
+    }
+
+    .content {
+        padding: 20px;
+        text-align: center;
+        align-items: center;
+    }
+
+    .content h1 {
+        font-size: 64px;
+    }
+
+    .desc,
+    .contact {
+        font-size: 16px;
+        max-width: 100%;
+    }
+
+    .contact a {
+        display: inline-block;
+        margin: 5px 8px;
+    }
+}

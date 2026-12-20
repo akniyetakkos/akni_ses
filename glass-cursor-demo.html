@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Liquid glass cursor</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #f5ede2;
+      color: #161616;
+      font-family: Georgia, "Times New Roman", serif;
+    }
+    main { padding: 9vh 8vw 18vh; }
+    h1 {
+      margin: 0;
+      font-size: clamp(64px, 13vw, 180px);
+      line-height: 0.86;
+      letter-spacing: -0.045em;
+      font-weight: 500;
+    }
+    p {
+      max-width: 34rem;
+      font-size: 1.35rem;
+      line-height: 1.45;
+    }
+    .art { display: flex; gap: 14px; margin-top: 28px; }
+    .swatch { width: 132px; height: 176px; border-radius: 18px; }
+    .a { background: #111; }
+    .b { background: linear-gradient(160deg, #e25b45, #f2c14e 55%, #3d7ea6); }
+    .c { background: #efe6da; border: 1px solid #111; }
+    .note {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      max-width: 260px;
+      margin: 0;
+      font-family: Arial, sans-serif;
+      font-size: 12px;
+      line-height: 1.4;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Liquid glass</h1>
+    <p>Move the mouse. A round lens follows with a little lag, bends the type underneath, and keeps a thin rainbow rim. The normal pointer still clicks.</p>
+    <div class="art" aria-hidden="true">
+      <div class="swatch a"></div>
+      <div class="swatch b"></div>
+      <div class="swatch c"></div>
+    </div>
+  </main>
+  <p class="note">Lens size and distortion: <b>LENS_SIZE</b> and <b>DISTORTION</b> at the top of glass-cursor.js. Medium is 120 and 46.</p>
+  <script src="glass-cursor.js"></script>
+</body>
+</html>

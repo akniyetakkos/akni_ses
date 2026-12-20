@@ -1,0 +1,143 @@
+@font-face {
+    font-family: "Musthyka";
+    src: url("fonts/Musthyka Regular.ttf") format("truetype");
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #f5ede2;
+    color: #111;
+    font-family: Montserrat, sans-serif;
+}
+
+.container {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    padding: 40px;
+}
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+    writing-mode: vertical-rl;
+    text-orientation: mixed;
+    font-size: 12px;
+    letter-spacing: 4px;
+    margin-top: 60px;
+}
+
+.sidebar .social {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    transform: rotate(0deg);
+}
+
+.sidebar .social a {
+    text-decoration: none;
+    color: black;
+}
+
+
+
+.menu {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    font-weight: 500;
+    margin-top: 60px;
+}
+
+.menu a {
+    font-family: "Musthyka", serif;
+    font-size: 140px;
+    text-decoration: none;
+    color: #111;
+    transition: opacity 0.3s;
+    letter-spacing: 20px;
+    line-height: 1.2;
+}
+
+.menu a:hover {
+    opacity: 0.6;
+}
+
+.info {
+    position: absolute;
+    bottom: 25%;
+    left: 10%;
+    max-width: 320px;
+    font-size: 17px;
+    line-height: 1.3;
+    font-family: 'Montserrat';
+}
+
+.info .name {
+    font-size: 25px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+/* --- Мобильная версия (экраны до 768px) --- */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+        /* вместо в линию — столбцом */
+        align-items: center;
+        padding: 20px;
+    }
+
+    .sidebar {
+        writing-mode: horizontal-tb;
+        /* текст по горизонтали */
+        margin-top: 20px;
+        font-size: 14px;
+        letter-spacing: 2px;
+        flex-direction: row;
+        justify-content: center;
+    }
+
+    .sidebar .social {
+        gap: 10px;
+    }
+
+    .menu {
+        margin-top: 30px;
+        gap: 15px;
+        align-items: center;
+    }
+
+    .menu a {
+        font-size: 40px;
+        /* уменьшили размер текста */
+        letter-spacing: 5px;
+        line-height: 1.1;
+        text-align: center;
+    }
+
+    .menu p {
+        font-size: 14px;
+        max-width: 280px;
+        text-align: center;
+        margin: 0 auto;
+    }
+
+    .info {
+        position: static;
+        /* убираем absolute */
+        margin-top: 30px;
+        text-align: center;
+        font-size: 15px;
+        max-width: 90%;
+    }
+
+    .info .name {
+        font-size: 20px;
+        margin-bottom: 10px;
+    }
+}
